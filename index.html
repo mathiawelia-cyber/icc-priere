@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Chaîne de prière · ICC Beauvais</title>
+  <meta name="description" content="Réserve ton créneau de prière du lundi au vendredi, de 22h à 1h." />
+  <meta name="theme-color" content="#120f3d" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="img/icon-192.png" />
+  <link rel="apple-touch-icon" href="img/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Prière ICC" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bokeh" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="hero">
+    <img class="logo" src="img/logo-full.png" alt="Impact Centre Chrétien Beauvais" />
+    <div class="title-row">
+      <h1>Chaîne<br />de prière</h1>
+      <a class="admin-btn" href="admin.html"><span class="ico">🔐</span><span class="txt">Espace<br />responsable</span></a>
+    </div>
+    <p class="sub">Lundi → Vendredi · <strong>22h – 1h</strong></p>
+    <p class="intro">Choisis ton créneau de 30 minutes. Une fois réservé, il n'est plus disponible pour les autres. Les rappels sont obligatoires : tu recevras une notification <strong>1h</strong>, <strong>30 min</strong> et <strong>5 min</strong> avant.</p>
+  </header>
+
+  <main>
+    <section id="howto" class="howto" hidden>
+      <h2>📱 Avant de réserver</h2>
+      <p class="lead">Ouvre le lien sur ton téléphone.</p>
+      <ol>
+        <li class="ios"><span class="os">🍏 iPhone</span> Ajoute-le d'abord à l'écran d'accueil (<em>Partager</em> <span class="share">⬆︎</span> → <em>« Sur l'écran d'accueil »</em>), puis ouvre-le depuis l'icône.</li>
+        <li class="android"><span class="os">🤖 Android</span> Ouvre-le dans <strong>Chrome</strong> et réponds <strong>« Autoriser »</strong> quand on te demande les notifications.</li>
+      </ol>
+      <p class="tip">⚠️ Si tu as ouvert le lien depuis WhatsApp, Instagram ou Facebook, ouvre-le plutôt dans Safari ou Chrome.</p>
+    </section>
+
+    <section class="card" id="mine-section" hidden>
+      <h2>Mes créneaux</h2>
+      <ul id="mine"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Choisis un soir</h2>
+      <div class="days" id="days" role="tablist"></div>
+      <div class="slots" id="slots"></div>
+      <p class="legend"><span class="dot free"></span> Libre <span class="dot taken"></span> Pris <span class="dot me"></span> Le tien</p>
+    </section>
+  </main>
+
+  <footer>Impact Centre Chrétien · Église de Beauvais</footer>
+
+  <dialog id="book-dialog">
+    <form method="dialog" id="book-form">
+      <h3>Réserver ce créneau</h3>
+      <p class="when" id="book-when"></p>
+      <label for="name">Ton prénom (et nom)</label>
+      <input id="name" name="name" maxlength="40" autocomplete="name" required placeholder="Ex. Grâce K." />
+      <p class="mandatory">🔔 <strong>Rappels obligatoires</strong> : tu recevras une notification <strong>1h</strong>, <strong>30 min</strong> et <strong>5 min</strong> avant ton créneau. Ton téléphone va te demander d'<strong>autoriser les notifications</strong> : réponds « Autoriser ».</p>
+      <p class="blocker" id="push-blocker" hidden></p>
+      <p class="err" id="book-err" hidden></p>
+      <div class="actions">
+        <button type="button" class="btn ghost" id="book-cancel">Annuler</button>
+        <button type="submit" class="btn" id="book-ok">Je réserve 🙏</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

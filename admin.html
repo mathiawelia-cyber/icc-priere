@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Espace responsable · Chaîne de prière ICC</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#120f3d" />
+  <link rel="icon" href="img/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin">
+  <div class="bokeh" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="hero">
+    <a href="./"><img class="logo" src="img/logo-full.png" alt="Impact Centre Chrétien Beauvais" /></a>
+    <h1 class="small">Espace<br />responsable</h1>
+    <p class="sub">Qui prie, et quand</p>
+  </header>
+
+  <main>
+    <section class="card" id="login">
+      <h2>Accès</h2>
+      <form id="login-form" class="login">
+        <label for="code">Code responsable</label>
+        <div class="row">
+          <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ICC-XXXXXX" required />
+          <button class="btn" type="submit" id="login-btn">Entrer</button>
+        </div>
+        <p class="err" id="login-err" hidden></p>
+      </form>
+    </section>
+
+    <section id="dash" hidden>
+      <div class="stats">
+        <div class="stat"><span class="v" id="st-upcoming">0</span><span class="l">créneaux réservés à venir</span></div>
+        <div class="stat"><span class="v" id="st-free">0</span><span class="l">créneaux encore libres (10 soirs)</span></div>
+        <div class="stat"><span class="v" id="st-people">0</span><span class="l">personnes différentes</span></div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <div class="seg" role="tablist">
+            <button data-view="upcoming" aria-selected="true">À venir</button>
+            <button data-view="past" aria-selected="false">Passés</button>
+          </div>
+          <input id="search" type="search" placeholder="Chercher un nom…" />
+          <div class="tools">
+            <button class="btn small ghost" id="csv">⬇︎ Export Excel (CSV)</button>
+            <button class="btn small ghost" id="print">🖨 Imprimer</button>
+            <button class="btn small ghost" id="logout">Se déconnecter</button>
+          </div>
+        </div>
+        <div id="list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Impact Centre Chrétien · Église de Beauvais</footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="admin.js" type="module"></script>
+</body>
+</html>
