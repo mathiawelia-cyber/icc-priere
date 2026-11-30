@@ -33,7 +33,7 @@ git add -A && git commit -m "…" && git push && git subtree push --prefix publi
   puis ouvrir l'app depuis l'icône et réserver (Apple n'autorise le push qu'aux apps installées).
 
 ## Administration
-- **Espace responsable** : `/admin.html` (lien discret en bas de la page d'accueil).
+- **Espace responsable** : `/admin.html` (bouton « Espace responsable » à droite du titre).
   Protégé par un code (stocké chiffré dans `app_config.admin_code_hash`, 10 essais ratés max / 15 min).
   Liste par soir de tous les créneaux avec le nom, la date de réservation, les rappels activés ;
   recherche par nom, onglet « Passés », export CSV (Excel), impression, suppression d'une réservation.
