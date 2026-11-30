@@ -19,8 +19,13 @@ npx serve public
 ```
 
 ## Mettre en ligne
-Il suffit d'héberger le dossier `public/` en HTTPS (Netlify, Vercel, GitHub Pages…).
-Les notifications push exigent HTTPS.
+Site : **https://mathiawelia-cyber.github.io/icc-priere/** (GitHub Pages, branche `gh-pages` = contenu de `public/`).
+
+Après une modification :
+```bash
+git add -A && git commit -m "…" && git push && git subtree push --prefix public origin gh-pages
+```
+(L'ancien site Netlify icc-priere-beauvais.netlify.app n'est plus mis à jour.)
 
 ## Rappels sur téléphone
 - **Android (Chrome)** : accepter les notifications lors de la réservation.
