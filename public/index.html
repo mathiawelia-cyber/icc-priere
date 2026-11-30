@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#120f3d" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="img/icon-192.png" />
-  <link rel="apple-touch-icon" href="img/icon-192.png" />
+  <link rel="apple-touch-icon" href="img/icon-512.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Prière ICC Beauvais" />
@@ -18,6 +18,36 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Écran d'ouverture (affiché quand l'app est ouverte depuis l'écran d'accueil) -->
+  <div id="intro" aria-hidden="true">
+    <div class="intro-inner">
+      <img class="intro-logo" src="img/logo-emblem.png" alt="" />
+      <div class="intro-city">Beauvais</div>
+      <blockquote class="intro-verse">
+        <p>« Le feu brûlera continuellement sur l'autel, il ne s'éteindra point. »</p>
+        <cite>Lévitique 6:6</cite>
+      </blockquote>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+      var intro = document.getElementById("intro");
+      if (!standalone || sessionStorage.getItem("icc_intro")) { intro.remove(); return; }
+      sessionStorage.setItem("icc_intro", "1");
+      document.documentElement.classList.add("intro-on");
+      function hide() {
+        if (!intro.isConnected) return;
+        intro.classList.add("out");
+        setTimeout(function () {
+          document.documentElement.classList.remove("intro-on");
+          intro.remove();
+        }, 600);
+      }
+      intro.addEventListener("click", hide);
+      setTimeout(hide, 3200);
+    })();
+  </script>
   <div class="bokeh" aria-hidden="true">
     <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
   </div>
